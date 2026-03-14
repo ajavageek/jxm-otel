@@ -1,0 +1,46 @@
+rules:
+  - bean: "metrics:name=executor*,type=gauges"
+    mapping:
+      Value:
+        metric: executor.gauge
+        type: gauge
+        unit: "{threads}"
+        desc: Spring executor thread pool gauge
+  - bean: "metrics:name=executor*,type=meters"
+    mapping:
+      Count:
+        metric: executor.completed
+        type: counter
+        unit: "{tasks}"
+        desc: Spring executor completed tasks
+  - bean: "metrics:name=httpServerRequests*,type=timers"
+    mapping:
+      Count:
+        metric: http.server.requests.count
+        type: counter
+        unit: "{requests}"
+        desc: HTTP server request count
+      Mean:
+        metric: http.server.requests.mean
+        type: gauge
+        unit: s
+        desc: HTTP server request mean duration
+      Max:
+        metric: http.server.requests.max
+        type: gauge
+        unit: s
+        desc: HTTP server request max duration
+  - bean: "metrics:name=httpServerRequestsActive*,type=gauges"
+    mapping:
+      Value:
+        metric: http.server.requests.active
+        type: gauge
+        unit: "1"
+        desc: Active HTTP server requests
+  - bean: "metrics:name=logbackEvents*,type=meters"
+    mapping:
+      Count:
+        metric: logback.events
+        type: counter
+        unit: "{events}"
+        desc: Logback log events by level
